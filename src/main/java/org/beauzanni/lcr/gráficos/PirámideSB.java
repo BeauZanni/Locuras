@@ -1,6 +1,4 @@
 package org.beauzanni.lcr.gráficos;
-import org.lwjgl.glfw.GLFWWindowCloseCallback;
-import org.lwjgl.glfw.GLFWKeyCallback;
 import java.nio.ByteBuffer;
 import static org.lwjgl.opengl.GL.createCapabilities;
 import static org.lwjgl.opengl.GL11.*;
@@ -12,8 +10,8 @@ public class PirámideSB {
 		// TODO Auto-generated method stub
 		glfwInit();
 		long ventana = glfwCreateWindow(400, 300, "Ventana programada usando lwjgl >:D", 0, 0);
-		glfwSetWindowCloseCallback(ventana, new cerrando2());
-		glfwSetKeyCallback(ventana, new moviendo2 ());
+		glfwSetWindowCloseCallback(ventana, new cerrando());
+		glfwSetKeyCallback(ventana, new moviendo());
 		glfwMakeContextCurrent(ventana);
 		glfwSwapInterval(0);
 		createCapabilities();
@@ -86,29 +84,4 @@ public class PirámideSB {
 		}
 		glfwTerminate();
 	}	
-}
-
-class cerrando2 extends GLFWWindowCloseCallback {
-	public void invoke(long window) {
-		glfwSetWindowShouldClose(window, true);
-	}
-}
-
-class moviendo2 extends GLFWKeyCallback {
-	public void invoke(long ventana, int key, int scancode, int action, int mods) {
-		switch (key) {
-			case GLFW_KEY_UP:
-				glRotatef(20, 0, 1, 0);
-				break;
-			case GLFW_KEY_DOWN:
-				glRotatef(20, 0, -1, 0);
-				break;
-			case GLFW_KEY_LEFT:
-				glRotatef(20, 0, 0, -1);
-				break;
-			case GLFW_KEY_RIGHT:
-				glRotatef(20, 0, 0, 1);
-				break;
-		}		
-	}
 }

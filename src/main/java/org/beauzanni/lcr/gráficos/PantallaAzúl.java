@@ -1,6 +1,5 @@
 package org.beauzanni.lcr.gráficos;
 import static org.lwjgl.opengl.GL.createCapabilities;
-import org.lwjgl.glfw.GLFWWindowCloseCallback;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.glfw.GLFW;
 
@@ -11,7 +10,7 @@ public class PantallaAzúl {
 		GLFW.glfwInit();
 		long window = GLFW.glfwCreateWindow(400, 300, "Ventana programada usando lwjgl >:D", 0, 0);
 		
-		GLFW.glfwSetWindowCloseCallback(window, new cerrando1());
+		GLFW.glfwSetWindowCloseCallback(window, new cerrando());
 		GLFW.glfwMakeContextCurrent(window);
 		GLFW.glfwSwapInterval(0);
 		createCapabilities();
@@ -27,10 +26,4 @@ public class PantallaAzúl {
 		GLFW.glfwTerminate();
 		
 	}	
-}
-
-class cerrando1 extends GLFWWindowCloseCallback {
-	public void invoke(long window) {
-		GLFW.glfwSetWindowShouldClose(window, true);
-	}
 }
