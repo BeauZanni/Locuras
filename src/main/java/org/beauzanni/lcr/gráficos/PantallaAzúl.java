@@ -4,7 +4,7 @@ import org.lwjgl.glfw.GLFWWindowCloseCallback;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.glfw.GLFW;
 
-public class Aplicación1 {
+public class PantallaAzúl {
 	
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub

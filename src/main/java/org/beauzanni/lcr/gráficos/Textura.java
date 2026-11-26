@@ -7,7 +7,7 @@ import static org.lwjgl.stb.STBImage.stbi_load;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.glfw.GLFW.*;
 
-public class Aplicación3 {
+public class Textura {
 	
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub

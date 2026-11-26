@@ -7,10 +7,8 @@ import static org.lwjgl.stb.STBImage.stbi_load;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.glfw.GLFW.*;
 
-public class Aplicación4 {
-	
+public class CuboTexturaMóvil {
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
 		glfwInit();
 		long ventana = glfwCreateWindow(400, 300, "Ventana programada usando lwjgl >:D", 0, 0);
 		glfwSetWindowCloseCallback(ventana, new cerrando4());
@@ -34,59 +32,44 @@ public class Aplicación4 {
 		
 		while (!(glfwWindowShouldClose(ventana))) {
 			glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
-			
-			glBegin(GL_QUAD_STRIP);
-			
+			glBegin(GL_QUAD_STRIP);			
 			glTexCoord2d(1, 1);
 			glVertex3f(50, 50, 0);
 			glTexCoord2d(1, 0);
 			glVertex3f(50, 0, 0);
-			
 			glTexCoord2d(2, 1);
 			glVertex3f(50, 50, 50);
 			glTexCoord2d(2, 0);
 			glVertex3f(50, 0, 50);
-			
 			glTexCoord2d(3, 1);
 			glVertex3f(0, 50, 50);
 			glTexCoord2d(3, 0);
 			glVertex3f(0, 0, 50);
-			
 			glTexCoord2d(4, 1);
 			glVertex3f(0, 50, 0);
 			glTexCoord2d(4, 0);
 			glVertex3f(0, 0, 0);
-			
 			glEnd();
-			
 			glBegin(GL_QUAD_STRIP);
-			
 			glTexCoord2d(1, 0);
 			glVertex3f(50, 50, 50);
 			glTexCoord2d(1, 1);
 			glVertex3f(0, 50, 50);
-			
 			glTexCoord2d(0, 0);
 			glVertex3f(50, 50, 0);
 			glTexCoord2d(0, 1);
 			glVertex3f(0, 50, 0);
-			
 			glTexCoord2d(-1, 0);
 			glVertex3f(50, 0, 0);
 			glTexCoord2d(-1, 1);
 			glVertex3f(0, 0, 0);
-			
 			glTexCoord2d(-2, 0);
 			glVertex3f(50, 0, 50);
 			glTexCoord2d(-2, 1);
 			glVertex3f(0, 0, 50);
-			
 			glEnd();
-			
-			
 			glfwSwapBuffers(ventana);
 			glfwPollEvents();
-		
 		} 
 		glfwTerminate(); 
 	}	
@@ -101,14 +84,18 @@ class cerrando4 extends GLFWWindowCloseCallback {
 class moviendo4 extends GLFWKeyCallback {
 	public void invoke(long ventana, int key, int scancode, int action, int mods) {
 		switch (key) {
-			case GLFW_KEY_UP:				glRotatef(20, 0, 0, 1);
+			case GLFW_KEY_UP:				
+				glRotatef(20, 0, 0, 1);
 				break;
+				
 			case GLFW_KEY_DOWN:
 				glRotatef(20, 0, 0, -1);
 				break;
+				
 			case GLFW_KEY_RIGHT:
 				glRotatef(20, 0, 1, 0);
 				break;
+				
 			case GLFW_KEY_LEFT:
 				glRotatef(20, 0, -1, 0);
 				break;
