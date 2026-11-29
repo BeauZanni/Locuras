@@ -1,12 +1,14 @@
 package org.beauzanni.lcr.gráficos;
+import java.io.IOException;
 import java.nio.ByteBuffer;
+
 import static org.lwjgl.opengl.GL.createCapabilities;
 import static org.lwjgl.stb.STBImage.stbi_load;
 import static org.lwjgl.opengl.GL30.*;
 import static org.lwjgl.glfw.GLFW.*;
 
 public class CTM_VBO {
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		glfwInit();
 		long ventana = glfwCreateWindow(400, 300, "Ventana programada usando lwjgl >:D", 0, 0);
 		glfwSetWindowCloseCallback(ventana, new cerrando());
@@ -39,6 +41,28 @@ public class CTM_VBO {
 		glEnableVertexAttribArray(2);
 		glVertexAttribPointer(1, 2, GL_INT, false, Integer.BYTES * 5, Integer.BYTES* 2);
 		glVertexAttribPointer(2, 3, GL_INT, false, Integer.BYTES * 5, 0);
+		String vertexShader = new String(
+			    CTM_VBO.class
+			        .getResourceAsStream("/shaders/vertex/Básico.glsl")
+			        .readAllBytes()
+			);
+
+			String fragmentShader = new String(
+			    CTM_VBO.class
+			        .getResourceAsStream("/shaders/fragment/Básico.glsl")
+			        .readAllBytes()
+			);	
+		int vs = glCreateShader(GL_VERTEX_SHADER);
+		int fs = glCreateShader(GL_FRAGMENT_SHADER);
+		glShaderSource(vs, vertexShader);
+		glShaderSource(fs, fragmentShader);
+		glCompileShader(vs);
+		glCompileShader(fs);
+		int programa = glCreateProgram();
+		glAttachShader(programa, vs);
+		glAttachShader(programa, fs);
+		glLinkProgram(programa);
+		glUseProgram(programa);
 		
 		while (!(glfwWindowShouldClose(ventana))) {
 			glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
