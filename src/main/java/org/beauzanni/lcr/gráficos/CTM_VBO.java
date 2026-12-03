@@ -4,12 +4,12 @@ import java.nio.ByteBuffer;
 
 import static org.lwjgl.opengl.GL.createCapabilities;
 import static org.lwjgl.stb.STBImage.stbi_load;
-import static org.lwjgl.opengl.GL30.*;
+import static org.lwjgl.opengl.GL20.*;
 import static org.lwjgl.glfw.GLFW.*;
 
 public class CTM_VBO {
 	public static void main(String[] args) throws IOException {
-		glfwInit();
+		glfwInit();		
 		long ventana = glfwCreateWindow(400, 300, "Ventana programada usando lwjgl >:D", 0, 0);
 		glfwSetWindowCloseCallback(ventana, new cerrando());
 		glfwSetKeyCallback(ventana, new moviendo());
@@ -35,12 +35,10 @@ public class CTM_VBO {
 		glBufferData(GL_ARRAY_BUFFER, new int[]{1, 1, 50, 50, 0, 1, 0, 50, 0, 0, 2, 1, 50, 50, 50, 2, 0, 50, 0, 50, 3, 1, 0, 50, 50, 3, 0, 0, 0, 50, 4, 1, 0, 50, 0, 4, 0, 0, 0, 0}, 1);
 		glBindBuffer(GL_ARRAY_BUFFER, 2);
 		glBufferData(GL_ARRAY_BUFFER, new int[]{1, 0, 50, 50, 50, 1, 1, 0, 50, 50, 0, 0, 50, 50, 0, 0, 1, 0, 50, 0, -1, 0, 50, 0, 0, -1, 1, 0, 0, 0, -2, 0, 50, 0, 50, -2, 1, 0, 0, 50}, 2);
-		glGenVertexArrays();
-		glBindVertexArray(1);
+		glEnableVertexAttribArray(0);
 		glEnableVertexAttribArray(1);
-		glEnableVertexAttribArray(2);
-		glVertexAttribPointer(1, 2, GL_INT, false, Integer.BYTES * 5, Integer.BYTES* 2);
-		glVertexAttribPointer(2, 3, GL_INT, false, Integer.BYTES * 5, 0);
+		glVertexAttribPointer(0, 2, GL_INT, false, Integer.BYTES * 5, 0);
+		glVertexAttribPointer(1, 3, GL_INT, false, Integer.BYTES * 5, Integer.BYTES* 2);
 		String vertexShader = new String(
 			    CTM_VBO.class
 			        .getResourceAsStream("/shaders/vertex/Básico.glsl")
@@ -66,8 +64,8 @@ public class CTM_VBO {
 		
 		while (!(glfwWindowShouldClose(ventana))) {
 			glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
-			glDrawArrays(GL_QUAD_STRIP, 0, 1);		
-			glDrawArrays(GL_QUAD_STRIP, 0, 2);
+			glDrawArrays(GL_QUAD_STRIP, 0, 8);		
+			glDrawArrays(GL_QUAD_STRIP, 0, 8);
 			glfwSwapBuffers(ventana);
 			glfwPollEvents();
 		} 
