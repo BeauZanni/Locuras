@@ -1,8 +1,8 @@
-#version 120 core
+#version 120
 
-variying vec2 uv;
+varying vec2 uv;
 uniform sampler2D textura;
 
 void main() {
-    gl_FragColor = texture(textura, uv);
+    gl_FragColor = texture2D(textura, uv);
 }

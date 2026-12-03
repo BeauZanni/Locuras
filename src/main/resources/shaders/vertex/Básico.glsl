@@ -1,8 +1,8 @@
-#version 120 core
+#version 120
 
 attribute vec2 inUV;
 attribute vec3 inPosition;
-variying vec2 uv;
+varying vec2 uv;
 
 void main() {
     uv = vec2(inUV);
