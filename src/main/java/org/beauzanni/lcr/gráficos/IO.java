@@ -4,9 +4,7 @@ import static org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_UP;
 import static org.lwjgl.glfw.GLFW.glfwSetWindowShouldClose;
-import static org.lwjgl.opengl.GL11.glRotatef;
-import org.lwjgl.glfw.GLFWKeyCallback;
-import org.lwjgl.glfw.GLFWWindowCloseCallback;
+import org.lwjgl.glfw.*;
 
 public class IO {
 }
@@ -18,20 +16,20 @@ class cerrando extends GLFWWindowCloseCallback {
 }
 
 class moviendo extends GLFWKeyCallback {
-	public void invoke(long ventana, int key, int scancode, int action, int mods) {
-		switch (key) {
-			case GLFW_KEY_UP:
-				glRotatef(20, 0, 1, 0);
-				break;
-			case GLFW_KEY_DOWN:
-				glRotatef(20, 0, -1, 0);
-				break;
-			case GLFW_KEY_LEFT:
-				glRotatef(20, 0, 0, -1);
-				break;
-			case GLFW_KEY_RIGHT:
-				glRotatef(20, 0, 0, 1);
-				break;
-		}		
-	}
+    // Estado compartido con el loop
+    public static float anguloY = 0f;  // rotación alrededor de Y
+    public static float anguloZ = 0f;  // rotación alrededor de Z
+
+    @Override
+    public void invoke(long ventana, int key, int scancode, int action, int mods) {
+        if (action == 0) return; // solo al pulsar/mantener
+
+        float paso = 5f;
+        switch (key) {
+            case GLFW_KEY_UP:    anguloY += paso; break;
+            case GLFW_KEY_DOWN:  anguloY -= paso; break;
+            case GLFW_KEY_LEFT:  anguloZ -= paso; break;
+            case GLFW_KEY_RIGHT: anguloZ += paso; break;
+        }
+    }
 }
