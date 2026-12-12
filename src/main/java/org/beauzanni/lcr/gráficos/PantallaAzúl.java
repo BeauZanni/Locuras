@@ -10,7 +10,7 @@ public class PantallaAzúl {
 		GLFW.glfwInit();
 		long window = GLFW.glfwCreateWindow(400, 300, "Ventana programada usando lwjgl >:D", 0, 0);
 		
-		GLFW.glfwSetWindowCloseCallback(window, new cerrando());
+		GLFW.glfwSetWindowCloseCallback(window, new cerrando1());
 		GLFW.glfwMakeContextCurrent(window);
 		GLFW.glfwSwapInterval(0);
 		createCapabilities();

@@ -9,8 +9,8 @@ public class CuboTexturaMóvil {
 	public static void main(String[] args) {
 		glfwInit();
 		long ventana = glfwCreateWindow(400, 300, "Ventana programada usando lwjgl >:D", 0, 0);
-		glfwSetWindowCloseCallback(ventana, new cerrando());
-		glfwSetKeyCallback(ventana, new moviendo());
+		glfwSetWindowCloseCallback(ventana, new cerrando1());
+		glfwSetKeyCallback(ventana, new moviendo1());
 		glfwMakeContextCurrent(ventana);
 		glfwSwapInterval(0);
 		createCapabilities();
