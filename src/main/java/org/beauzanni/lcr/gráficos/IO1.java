@@ -21,19 +21,19 @@ class moviendo1 extends GLFWKeyCallback {
     public void invoke(long ventana, int key, int scancode, int action, int mods) {
         switch (key) {
             case GLFW_KEY_UP:
-            	glRotatef(20, 0, 1, 0);
+            	glRotatef(20f, 0f, 1f, 0f);
             	break;
             	
             case GLFW_KEY_DOWN:
-            	glRotatef(-20, 0, 1, 0); 
+            	glRotatef(-20f, 0f, 1f, 0f); 
             	break;
             	
             case GLFW_KEY_LEFT:
-            	glRotatef(20, 0, 0, 1); 
+            	glRotatef(20f, 0f, 0f, 1f); 
             	break;
             	
             case GLFW_KEY_RIGHT:
-            	glRotatef(-20, 0, 0, 1); 
+            	glRotatef(-20f, 0f, 0f, 1f); 
             	break;
         }
     }
