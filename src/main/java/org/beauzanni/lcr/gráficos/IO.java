@@ -7,7 +7,7 @@ import static org.lwjgl.glfw.GLFW.glfwSetWindowShouldClose;
 import static org.lwjgl.opengl.GL11.glRotatef;
 import org.lwjgl.glfw.*;
 
-public class IO1 {
+public class IO {
 }
 
 class cerrando1 extends GLFWWindowCloseCallback {

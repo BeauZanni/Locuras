@@ -27,8 +27,8 @@ public class CTM_VBO {
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 		glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 16, 16, 0, GL_RGBA, GL_UNSIGNED_BYTE, textura);
-		glBufferData(1, 0, 50, 50, 50, 1, 1, 0, 50, 50, 0, 0, 50, 50, 0, 0, 1, 0, 50, 0, -1, 0, 50, 0, 0, -1, 1, 0, 0, 0, -2, 0, 50, 0, 50, -2, 1, 0, 0, 50);
-		glBufferData(1, 1, 50, 50, 0, 1, 0, 50, 0, 0, 2, 1, 50, 50, 50, 2, 0, 50, 0, 50, 3, 1, 0, 50, 50, 3, 0, 0, 0, 50, 4, 1, 0, 50, 0, 4, 0, 0, 0, 0);
+		glBufferData(GL_ARRAY_BUFFER, new int[] {1, 0, 50, 50, 50, 1, 1, 0, 50, 50, 0, 0, 50, 50, 0, 0, 1, 0, 50, 0, -1, 0, 50, 0, 0, -1, 1, 0, 0, 0, -2, 0, 50, 0, 50, -2, 1, 0, 0, 50}, GL_STATIC_DRAW);
+		glBufferData(GL_ARRAY_BUFFER, new int[] {1, 1, 50, 50, 0, 1, 0, 50, 0, 0, 2, 1, 50, 50, 50, 2, 0, 50, 0, 50, 3, 1, 0, 50, 50, 3, 0, 0, 0, 50, 4, 1, 0, 50, 0, 4, 0, 0, 0, 0}, GL_STATIC_DRAW);
 		
 		while (!(glfwWindowShouldClose(ventana))) {
 			glClear(GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
